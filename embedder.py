@@ -24,16 +24,19 @@ def embed(name):
     return r.json()["embedding"]
 
 
-if __name__ == "__main__":
-    check_ollama()
-    folder = input("Folder [~/Downloads]: ").strip() or "~/Downloads"
-
+def build_embeddings(folder):
     results = []
     for name in list_files(folder):
         try:
             results.append({"name": name, "embedding": embed(name)})
         except requests.RequestException as e:
             print(f"  skipped {name}: {e}")
+    return results
 
+
+if __name__ == "__main__":
+    check_ollama()
+    folder = input("Folder [~/Downloads]: ").strip() or "~/Downloads"
+    results = build_embeddings(folder)
     dim = len(results[0]["embedding"]) if results else 0
     print(f"\n{len(results)} embeddings generated, dimension {dim}")
