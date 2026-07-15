@@ -7,6 +7,7 @@ from rich.prompt import Prompt
 from embedder import check_ollama, build_embeddings
 from clusterer import cluster
 from namer import name_cluster
+from mover import run
 
 console = Console()
 K_MIN, K_MAX = 2, 15
@@ -72,7 +73,7 @@ if __name__ == "__main__":
         choice = Prompt.ask("[a] accept  [b] broader  [g] more granular  [q] quit",
                             choices=["a", "b", "g", "q"], default="a")
         if choice == "a":
-            console.print("Proceeding to dry-run (next step)")
+            run(folder, named)
             break
         elif choice == "q":
             break
